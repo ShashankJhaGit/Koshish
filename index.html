@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koshish</title>
+  <link rel="icon" type="image/png" href="Koshishlogo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --offwhite: #f5f0eb;
+      --white: #ffffff;
+      --pink: #e8a4b0;
+      --pink-light: #f2cdd4;
+      --pink-dark: #c97a8a;
+      --text-dark: #2a1f1f;
+      --text-mid: #5c4a4a;
+      --text-light: #9c8484;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--offwhite);
+      color: var(--text-dark);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 72px;
+      background: rgba(245, 240, 235, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 164, 176, 0.25);
+      transition: box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 2px 24px rgba(201, 122, 138, 0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-placeholder {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: block;
+      flex-shrink: 0;
+      transform: scaleX(1.2);
+      transform-origin: left;
+    }
+
+    .logo-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--text-dark);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.25s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--pink);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-dark);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--pink-light) 0%, transparent 70%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle.c1 {
+      width: 600px; height: 600px;
+      top: -120px; left: -180px;
+    }
+
+    .hero-bg-circle.c2 {
+      width: 500px; height: 500px;
+      bottom: -100px; right: -140px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pink-dark);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 9vw, 112px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--text-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--pink-dark);
+    }
+
+    .hero-sub {
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 14px 40px;
+      background: var(--pink);
+      color: var(--white);
+      border-radius: 100px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 400;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    .hero-cta:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201, 122, 138, 0.35);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    .scroll-indicator span {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--pink), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, var(--pink), var(--pink-light));
+      margin: 0 auto 32px;
+      border-radius: 2px;
+    }
+
+    /* ── MISSION ── */
+    #mission {
+      background: var(--white);
+      padding: 100px 8vw;
+    }
+
+    .mission-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .mission-text-side {}
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pink-dark);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--pink-dark);
+    }
+
+    .mission-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 16px;
+    }
+
+    .mission-image-side {
+      position: relative;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 4px;
+      display: block;
+      object-fit: cover;
+      transform: scaleX(1.04);
+    }
+
+    .img-placeholder-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      z-index: 1;
+    }
+
+    .img-accent {
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      border: 2px solid var(--pink-light);
+      border-radius: 4px;
+      bottom: -18px;
+      right: -18px;
+      z-index: -1;
+      display: none;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--offwhite);
+      padding: 100px 8vw;
+    }
+
+    .about-label-row {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .about-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 12px 60px rgba(42, 31, 31, 0.08);
+    }
+
+    .about-image-col {
+      position: relative;
+      background: linear-gradient(175deg, var(--pink-light) 0%, var(--pink) 60%, #c07080 100%);
+      min-height: 480px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .about-image-col::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 24px,
+        rgba(255,255,255,0.06) 24px,
+        rgba(255,255,255,0.06) 25px
+      );
+    }
+
+    .about-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-img-label {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .about-person-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-person-icon svg {
+      width: 48px;
+      height: 48px;
+      fill: rgba(255,255,255,0.45);
+    }
+
+    .about-text-col {
+      background: var(--white);
+      padding: 52px 52px;
+    }
+
+    .founder-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pink-dark);
+      background: var(--pink-light);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+
+    .founder-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .founder-title {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--pink-dark);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .about-divider {
+      width: 40px;
+      height: 1.5px;
+      background: var(--pink-light);
+      margin-bottom: 28px;
+    }
+
+    .about-bio {
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: var(--text-mid);
+      margin-bottom: 14px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      padding: 40px 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink-light);
+    }
+
+    .footer-brand span {
+      color: rgba(255,255,255,0.35);
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      margin-left: 10px;
+    }
+
+    .footer-credit {
+      font-size: 12px;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-credit a {
+      color: var(--pink-light);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(232, 164, 176, 0.35);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .footer-credit a:hover {
+      color: var(--pink);
+      border-color: var(--pink);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-4 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .mission-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .about-inner {
+        grid-template-columns: 1fr;
+      }
+      .about-image-col {
+        min-height: 260px;
+      }
+      .about-text-col {
+        padding: 36px 28px;
+      }
+      .nav-links { gap: 24px; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">
+      <img src="Koshishlogo.png" alt="Koshish Logo" class="logo-placeholder">
+      <span class="logo-word">Koshish</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#mission">Our Mission</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME / HERO -->
+  <section id="home">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <p class="hero-tag">A nonprofit dedicated to people</p>
+    <h1 class="hero-title">Helping hands,<br><em>hopeful hearts.</em></h1>
+    <p class="hero-sub">Koshish is built on a simple belief: that every person deserves support, dignity, and a community that shows up for them — no matter where they are in life.</p>
+    <a href="#mission" class="hero-cta">Learn More</a>
+    <div class="scroll-indicator">
+    </div>
+  </section>
+
+  <!-- OUR MISSION -->
+  <section id="mission">
+    <div class="mission-inner">
+      <div class="mission-text-side">
+        <p class="section-label reveal">Our Mission</p>
+        <div class="section-divider reveal reveal-delay-1"></div>
+        <h2 class="section-heading reveal reveal-delay-2">We exist to <em>serve</em> those who need it most.</h2>
+        <p class="mission-body reveal reveal-delay-3">This initiative is focused on empowering girls to build confidence, strengthen communication skills, and develop their voices through meaningtul conversation and creative expression. It creates a supportive space where participants can engage in discussions, explore ideas, and practice real-world skills that are often overlooked in traditional learning environments.</p>
+        <p class="mission-body reveal reveal-delay-4">By combining creativity, reflection, and guided activities, the program encourages girls to think critically, express themselves clearly, and grow more comfortable sharing their perspectives. The goal is to help build lasting contidence that carries into school, leadership opportunities, and everyday lite.</p>
+      </div>
+      <div class="mission-image-side reveal reveal-delay-2">
+        <img src="koshishimage 1.png" alt="Koshish Mission" class="img-placeholder">
+        <div class="img-accent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about">
+    <div class="about-label-row">
+      <p class="section-label reveal">About Us</p>
+      <div class="section-divider reveal reveal-delay-1"></div>
+      <h2 class="section-heading reveal reveal-delay-2" style="text-align:center;">The <em>person</em> behind the mission</h2>
+    </div>
+    <div class="about-inner reveal reveal-delay-2">
+      <div class="about-image-col">
+        <img src="annika_koshish.jpeg" alt="Annika Das" class="about-image">
+      </div>
+      <div class="about-text-col">
+        <span class="founder-tag">Meet the Founder</span>
+        <h3 class="founder-name">Annika Das</h3>
+        <p class="founder-title">Founder &amp; Executive Director</p>
+        <div class="about-divider"></div>
+        <p class="about-bio">Annika is the founder of Koshish and a student who plays soccer. She is interested in the healthcare field and hopes to pursue a future as a doctor, with a strong interest in understanding how the human body works in real-life situations.</p>
+        <p class="about-bio">Through Koshish, she focuses on empowering girls and helping them succeed by creating opportunities, building confidence, and supporting her community.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <span class="footer-brand">Koshish <span>2026</span></span>
+    </div>
+    <p class="footer-credit">
+      Website Designed and Developed by <a href="https://www.linkedin.com/in/shashank-jha-b923823a9/" target="_blank" rel="noopener noreferrer">Shashank Jha</a>
+    </p>
+  </footer>
+
+  <script>
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
